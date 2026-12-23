@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import {
   Alex_Brush,
+  Amiri_Quran,
   Fira_Mono,
   Lancelot,
   Plus_Jakarta_Sans,
@@ -17,6 +18,11 @@ const alexBrush = Alex_Brush({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-alex-brush",
+});
+const amiriQuran = Amiri_Quran({
+  weight: "400",
+  subsets: ["arabic"],
+  variable: "--font-amiri-quran",
 });
 const firaMono = Fira_Mono({
   weight: ["400", "500"],
@@ -50,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${lancelot.variable} ${alexBrush.variable} ${firaMono.variable} ${jakarta.variable}`}
+      className={`${lancelot.variable} ${alexBrush.variable} ${amiriQuran.variable} ${firaMono.variable} ${jakarta.variable}`}
     >
       <body>
         <div className="paper-grain" aria-hidden="true" />

@@ -67,6 +67,13 @@ export const invitation = {
     ],
   },
 
+  verse: {
+    arabic: "رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةٗ طَيِّبَةًۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ",
+    translation:
+      "Ya Tuhanku, berilah aku keturunan yang baik dari sisi-Mu, sesungguhnya Engkau Maha Mendengar doa.",
+    source: "QS. Ali 'Imran: 38",
+  },
+
   gifts: {
     accounts: [
       { bankName: "BCA", accountName: "Lisnawati", accountNumber: "8012054792" },

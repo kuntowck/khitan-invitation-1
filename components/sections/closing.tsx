@@ -2,6 +2,9 @@
 
 import { ArrowUp } from "lucide-react";
 import { Drift, Reveal } from "@/components/shared/motion";
+import { invitation } from "@/lib/invitation";
+
+const { verse } = invitation;
 
 export function Closing() {
   function toTop() {
@@ -16,10 +19,19 @@ export function Closing() {
       <div className="eyebrow">07 — Until we meet</div>
       <div className="ornament mt-7" aria-hidden="true"><span>✳</span></div>
       </Reveal>
-      <Reveal><p className="mx-auto mt-7 max-w-[315px] font-display text-[clamp(22px,6.8vw,27px)] leading-[1.35]">
-        “Semoga Allah menjadikan putra kami anak yang sholeh, berbakti, serta
-        senantiasa dalam lindungan dan keberkahan-Nya.”
-      </p></Reveal>
+      <Reveal>
+        <p
+          lang="ar"
+          dir="rtl"
+          className="mx-auto mt-7 max-w-[330px] font-arabic text-[clamp(26px,8vw,32px)] leading-[2.1]"
+        >
+          {verse.arabic}
+        </p>
+        <p className="mx-auto mt-5 max-w-[315px] font-display text-[clamp(18px,5.4vw,21px)] leading-[1.5]">
+          “{verse.translation}”
+        </p>
+        <p className="eyebrow mt-4 text-[9px]!">{verse.source}</p>
+      </Reveal>
       <Reveal><p className="mt-7 text-[10px] leading-[1.9] text-taupe">
         Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan
         hadir dan memberikan doa restu.
