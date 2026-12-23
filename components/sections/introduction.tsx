@@ -36,7 +36,7 @@ export function Introduction() {
             /></ParallaxImage>
           </div>
         </div>
-        <div className="mt-5 text-left">
+        <div className="mt-5 text-center">
           <div className="eyebrow text-[8px]!">
             Our beloved son <span className="mx-1.5 text-[11px] text-[#cbbba7]">✳</span> 2027
           </div>

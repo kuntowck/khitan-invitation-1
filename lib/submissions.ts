@@ -71,3 +71,23 @@ export async function submit(
     };
   }
 }
+
+const wishItemSchema = z.object({
+  name: z.string(),
+  wishes: z.string(),
+  createdAt: z.string(),
+});
+const wishListSchema = z.object({
+  success: z.literal(true),
+  items: z.array(wishItemSchema),
+});
+
+export type WishItem = z.infer<typeof wishItemSchema>;
+
+/** Reads approved wishes. Rendered as plain text only. */
+export async function fetchWishes(): Promise<WishItem[]> {
+  if (!ENDPOINT) throw new Error("Endpoint not configured");
+  const response = await fetch(`${ENDPOINT}?action=wishes`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return wishListSchema.parse(await response.json()).items;
+}

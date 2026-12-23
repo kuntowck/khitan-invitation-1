@@ -34,16 +34,36 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const siteUrl = rawSiteUrl
+  ? /^https?:\/\//.test(rawSiteUrl)
+    ? rawSiteUrl
+    : `https://${rawSiteUrl}`
+  : "http://localhost:3000";
 const title = `${invitation.event.type} — ${invitation.child.name} | ${invitation.brand.name}`;
 const description = `Undangan ${invitation.event.type} ${invitation.child.name}, ${invitation.event.dateLabel}.`;
+
+// 900x1200 (3:4) JPEG resized from /images/labib.webp (WhatsApp/Instagram prefer small JPEG over a large WebP).
+const shareImage = "/images/og.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
-  openGraph: { title, description, type: "website", locale: "id_ID" },
-  twitter: { card: "summary", title, description },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    locale: "id_ID",
+    siteName: invitation.brand.name,
+    images: [{ url: shareImage, width: 900, height: 1200, alt: invitation.child.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [shareImage],
+  },
 };
 
 export const viewport: Viewport = {

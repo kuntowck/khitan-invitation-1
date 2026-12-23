@@ -36,13 +36,18 @@ Owner still needs to supply:
 > Input is validated with Zod on the client and again in the script, and the form has a honeypot.
 
 1. Create a spreadsheet with tabs `RSVP` (A: Timestamp, B: Name, C: Attendance) and `Wishes`
-   (A: Timestamp, B: Name, C: Wishes).
+   (A: Timestamp, B: Name, C: Wishes, D: Approved). Select D2:D1000 → Insert → Checkbox.
 2. Extensions → Apps Script. Paste `apps-script/Code.gs`.
 3. Deploy → New deployment → Web app. Execute as: **Me**. Access: **Anyone**. Copy the `/exec` URL.
 4. Set `NEXT_PUBLIC_GOOGLE_APPS_SCRIPT_URL` (`.env.local` locally, Project Settings → Environment
    Variables on Vercel) and redeploy. It is inlined at build time.
 5. Test against the deployed script from the production URL, since CORS and redirects behave
    differently from local. Re-deploy a new version of the script after each code change.
+
+Wishes appear in the "Ucapan & Doa" list only after you tick the **Approved** checkbox (column D)
+on that row. `doGet` returns only approved Wishes rows (name, wishes, time; newest 50) and is cached
+for 60 s, so an approval can take up to a minute to show. RSVP data is never readable.
+After changing `Code.gs`, deploy a **new version** (Manage deployments → Edit → New version).
 
 Without the variable, forms report an error rather than a fake success.
 

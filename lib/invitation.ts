@@ -52,11 +52,10 @@ export const invitation = {
     { title: "Syukuran", time: "13.00 WIB", note: "Doa bersama & ramah tamah" },
   ],
 
-  // Empty string = placeholder is shown. Drop a WebP file in public/ and set the path.
   media: {
     cover: "/images/cover.webp",
     portrait: "/images/labib.webp",
-    audio: "", // e.g. "/audio/ambient.mp3"
+    audio: "/audio/ambient.mp3",
     gallery: [
       { src: "/images/gallery/1.webp", alt: "Momen keluarga 1", caption: "01 / Moment", ratio: "aspect-[4/5]", span: "col-span-7 mt-6" },
       { src: "/images/gallery/2.webp", alt: "Momen keluarga 2", caption: "02 / Together", ratio: "aspect-[3/4]", span: "col-span-5" },

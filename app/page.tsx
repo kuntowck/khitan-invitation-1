@@ -13,10 +13,8 @@ export default function HomePage() {
   return (
     <div className="invitation-shell" id="top">
       <Entrance />
+      <AudioToggle />
       <main className="pb-4">
-        <div className="absolute right-5 top-5 z-20">
-          <AudioToggle />
-        </div>
         <Introduction />
         <Timeline />
         <Gallery />

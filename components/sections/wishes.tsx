@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal } from "@/components/shared/motion";
+import { WishList } from "@/components/shared/wish-list";
 
 import { ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
@@ -37,7 +38,7 @@ export function Wishes() {
     setErrors({});
 
     if (honeypot) {
-      setState({ kind: "success", message: "Terima kasih atas ucapan dan doa terbaiknya." });
+      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan akan tampil setelah disetujui." });
       return;
     }
 
@@ -46,7 +47,7 @@ export function Wishes() {
     const result = await submit(parsed.data);
     pending.current = false;
     if (result.ok) {
-      setState({ kind: "success", message: "Terima kasih atas ucapan dan doa terbaiknya." });
+      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan akan tampil setelah disetujui." });
       setName("");
       setWishes("");
     } else {
@@ -69,7 +70,8 @@ export function Wishes() {
         <span className="font-script text-[26px] text-script">with love</span>
       </div>
       <p className="mt-5 text-[11px] leading-[1.9] text-taupe">
-        Tuliskan doa dan harapan terbaik untuk Labib dan keluarga.
+        Tuliskan doa dan harapan terbaik untuk Labib dan keluarga. Ucapan akan
+        tampil di bawah setelah disetujui oleh keluarga.
       </p>
       </Reveal>
       <Reveal from="scale"><form onSubmit={onSubmit} noValidate className="mt-7 space-y-5">
@@ -117,6 +119,7 @@ export function Wishes() {
         </button>
         <FormStatus state={state} />
       </form></Reveal>
+      <WishList />
     </section>
   );
 }

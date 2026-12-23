@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Photo } from "@/components/shared/photo";
+import { playAudio } from "@/lib/audio";
 import { invitation } from "@/lib/invitation";
 
 const FALLBACK_GUEST = "Tamu Undangan";
@@ -84,6 +85,7 @@ export function Entrance() {
             type="button"
             onClick={() => {
               setOpen(true);
+              void playAudio();
               window.scrollTo(0, 0);
             }}
             className="btn mt-8 border border-white/65 px-7 py-3.5 tracking-[.2em]! hover:bg-white hover:text-espresso"
