@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Memoirefy — Walimatul Khitan Labib Musthafa Kamil
 
-## Getting Started
+Single-page digital invitation. Next.js App Router, Tailwind CSS v4, static export (`out/`).
 
-First, run the development server:
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000   (try /?to=Nama%20Tamu)
+pnpm lint
+pnpm typecheck
+pnpm build      # static export into out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All event content lives in `lib/invitation.ts`. Photos go in `public/images/` (WebP, ≤ 1200 px wide);
+then set the path in the config. An empty path renders a placeholder.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Owner still needs to supply:
 
-## Learn More
+- [ ] Family cover photo (`media.cover`)
+- [ ] Labib portrait (`media.portrait`)
+- [ ] Gallery photos (`media.gallery[].src`, files in `public/images/gallery/`)
+- [ ] Ambient audio (optional, `media.audio`)
+- [ ] Verified Google Maps pin (`venue.mapsUrl`; currently a search for the address)
+- [ ] Share image for Open Graph (not set)
+- [ ] Final deployed Apps Script URL and site URL (below)
 
-To learn more about Next.js, take a look at the following resources:
+## RSVP and wishes (Google Sheets)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Deviation from the spec: the spec suggests `POST /api/submissions` as a proxy. The project uses
+> `output: "export"` (no server), so Route Handlers cannot run. The browser posts directly to the
+> Apps Script Web App with a `text/plain` body (no CORS preflight) and reads the JSON reply; success
+> is shown only when the reply is `{"success": true}`. The Apps Script URL is therefore public.
+> Input is validated with Zod on the client and again in the script, and the form has a honeypot.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a spreadsheet with tabs `RSVP` (A: Timestamp, B: Name, C: Attendance) and `Wishes`
+   (A: Timestamp, B: Name, C: Wishes).
+2. Extensions → Apps Script. Paste `apps-script/Code.gs`.
+3. Deploy → New deployment → Web app. Execute as: **Me**. Access: **Anyone**. Copy the `/exec` URL.
+4. Set `NEXT_PUBLIC_GOOGLE_APPS_SCRIPT_URL` (`.env.local` locally, Project Settings → Environment
+   Variables on Vercel) and redeploy. It is inlined at build time.
+5. Test against the deployed script from the production URL, since CORS and redirects behave
+   differently from local. Re-deploy a new version of the script after each code change.
 
-## Deploy on Vercel
+Without the variable, forms report an error rather than a fake success.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repo, framework preset Next.js, set `NEXT_PUBLIC_GOOGLE_APPS_SCRIPT_URL` and
+`NEXT_PUBLIC_SITE_URL`, deploy. Personalise links with `/?to=Nama%20Tamu`.
