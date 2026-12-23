@@ -3,7 +3,7 @@
 import { Check, Copy, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-type CopyButtonProps = { value: string; label: string };
+type CopyButtonProps = { value: string };
 
 async function copyText(value: string) {
   if (navigator.clipboard && window.isSecureContext) {
@@ -21,7 +21,7 @@ async function copyText(value: string) {
   if (!ok) throw new Error("Clipboard unavailable");
 }
 
-export function CopyButton({ value, label }: CopyButtonProps) {
+export function CopyButton({ value }: CopyButtonProps) {
   const [state, setState] = useState<"idle" | "done" | "error">("idle");
   const timer = useRef<number | undefined>(undefined);
 
@@ -44,7 +44,6 @@ export function CopyButton({ value, label }: CopyButtonProps) {
       onClick={handleClick}
       className="btn btn-outline w-full justify-between px-4 py-3 text-[9px] tracking-[.14em]"
     >
-      <span>{label}</span>
       <span className="flex items-center gap-2" role="status" aria-live="polite">
         {state === "done" ? (
           <>

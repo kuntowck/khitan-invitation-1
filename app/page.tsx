@@ -1,7 +1,6 @@
 import { Closing } from "@/components/sections/closing";
 import { Entrance } from "@/components/sections/entrance";
 import { Footer } from "@/components/sections/footer";
-import { Gallery } from "@/components/sections/gallery";
 import { Gifts } from "@/components/sections/gifts";
 import { Introduction } from "@/components/sections/introduction";
 import { Rsvp } from "@/components/sections/rsvp";
@@ -17,7 +16,6 @@ export default function HomePage() {
       <main className="pb-4">
         <Introduction />
         <Timeline />
-        <Gallery />
         <Rsvp />
         <Wishes />
         <Gifts />

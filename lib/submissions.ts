@@ -45,7 +45,7 @@ export async function submit(
   if (!ENDPOINT) {
     return {
       ok: false,
-      message: "Pengiriman belum dikonfigurasi. Silakan hubungi penyelenggara.",
+      message: "Pengiriman belum aktif. Silakan hubungi keluarga.",
     };
   }
   try {
@@ -67,7 +67,7 @@ export async function submit(
   } catch {
     return {
       ok: false,
-      message: "Belum berhasil dikirim. Periksa koneksi lalu coba kembali.",
+      message: "Gagal mengirim. Periksa koneksi internet, lalu coba lagi.",
     };
   }
 }

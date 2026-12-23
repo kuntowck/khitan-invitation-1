@@ -86,7 +86,7 @@ export function WishList() {
         {loading && <p className="mt-4 text-[11px] text-taupe">Memuat ucapan...</p>}
         {items === null && failed && (
           <p className="mt-4 text-[11px] text-taupe">
-            Ucapan belum dapat dimuat.{" "}
+            Ucapan belum bisa dimuat.{" "}
             <button type="button" onClick={load} className="underline underline-offset-2">
               Coba lagi
             </button>

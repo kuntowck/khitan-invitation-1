@@ -43,7 +43,7 @@ const siteUrl = rawSiteUrl
 const title = `${invitation.event.type} — ${invitation.child.name} | ${invitation.brand.name}`;
 const description = `Undangan ${invitation.event.type} ${invitation.child.name}, ${invitation.event.dateLabel}.`;
 
-// 900x1200 (3:4) JPEG resized from /images/labib.webp (WhatsApp/Instagram prefer small JPEG over a large WebP).
+// 1086x1448 (3:4) JPEG share image (WhatsApp/Instagram prefer a small JPEG over a large WebP).
 const shareImage = "/images/og.jpg";
 
 export const metadata: Metadata = {
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: invitation.brand.name,
-    images: [{ url: shareImage, width: 900, height: 1200, alt: invitation.child.name }],
+    images: [{ url: shareImage, width: 1086, height: 1448, alt: invitation.child.name }],
   },
   twitter: {
     card: "summary_large_image",

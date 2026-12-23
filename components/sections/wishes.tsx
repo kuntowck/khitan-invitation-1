@@ -32,13 +32,13 @@ export function Wishes() {
         if (key === "name" || key === "wishes") fieldErrors[key] ??= issue.message;
       }
       setErrors(fieldErrors);
-      setState({ kind: "error", message: "Nama dan ucapan tidak boleh kosong." });
+      setState({ kind: "error", message: "Mohon isi nama dan ucapan Anda." });
       return;
     }
     setErrors({});
 
     if (honeypot) {
-      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan akan tampil setelah disetujui." });
+      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan Anda akan tampil setelah disetujui keluarga." });
       return;
     }
 
@@ -47,7 +47,7 @@ export function Wishes() {
     const result = await submit(parsed.data);
     pending.current = false;
     if (result.ok) {
-      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan akan tampil setelah disetujui." });
+      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan Anda akan tampil setelah disetujui keluarga." });
       setName("");
       setWishes("");
     } else {
@@ -60,23 +60,20 @@ export function Wishes() {
   return (
     <section className="px-7 pb-16 pt-16" aria-labelledby="wishes-title">
       <Reveal>
-      <div className="eyebrow">05 — A note from you</div>
       <div className="mt-3 flex items-end justify-between gap-3">
         <h2 id="wishes-title" className="font-display text-[clamp(34px,10.5vw,43px)] leading-[.91]">
           Ucapan
           <br />
           &amp; Doa
         </h2>
-        <span className="font-script text-[26px] text-script">with love</span>
       </div>
       <p className="mt-5 text-[11px] leading-[1.9] text-taupe">
-        Tuliskan doa dan harapan terbaik untuk Labib dan keluarga. Ucapan akan
-        tampil di bawah setelah disetujui oleh keluarga.
+        Tuliskan doa dan harapan untuk Labib dan keluarga. Ucapan Anda akan tampil di bawah setelah kami setujui.
       </p>
       </Reveal>
       <Reveal from="scale"><form onSubmit={onSubmit} noValidate className="mt-7 space-y-5">
         <div>
-          <label className="eyebrow mb-2 block" htmlFor="wishName">Your name</label>
+          <label className="eyebrow mb-2 block" htmlFor="wishName">Nama Anda</label>
           <input
             id="wishName"
             className="field"
@@ -92,11 +89,11 @@ export function Wishes() {
           <FieldError id="wishNameError" message={errors.name} />
         </div>
         <div>
-          <label className="eyebrow mb-2 block" htmlFor="wishMessage">Your wishes</label>
+          <label className="eyebrow mb-2 block" htmlFor="wishMessage">Ucapan &amp; doa Anda</label>
           <textarea
             id="wishMessage"
             className="field min-h-[122px] resize-y"
-            placeholder="Semoga Labib tumbuh menjadi anak yang..."
+            placeholder="Semoga Kamil tumbuh menjadi anak yang..."
             rows={4}
             maxLength={1000}
             value={wishes}

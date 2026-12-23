@@ -25,7 +25,7 @@ export function Countdown({ target }: { target: string }) {
           pad(Math.floor((diff % 3_600_000) / 60_000)),
           pad(Math.floor((diff % 60_000) / 1000)),
         ];
-  const labels = ["Days", "Hours", "Mins", "Secs"];
+  const labels = ["Hari", "Jam", "Menit", "Detik"];
 
   return (
     <div>

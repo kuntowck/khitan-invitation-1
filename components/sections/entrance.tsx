@@ -62,10 +62,10 @@ export function Entrance() {
       <div className="relative z-10 flex min-h-dvh flex-col items-center justify-between px-10 py-12 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))] text-center">
         <div className="pt-3">
           <div className="font-display text-[27px] tracking-wide">{brand.name}</div>
-          <div className="eyebrow mt-1 text-[9px]! text-white/70!">{brand.tagline}</div>
+          <div className="eyebrow mt-1 text-[9px]! text-white/70!">{brand.footerNote}</div>
         </div>
         <div className="w-full pb-4">
-          <div className="eyebrow mb-5 text-white/70!">The celebration of</div>
+          <div className="eyebrow mb-5 text-white/70!">Kami mengundang Anda ke</div>
           <div className="font-script text-[35px] leading-none text-[#e7d8c6]">
             {event.type}
           </div>
