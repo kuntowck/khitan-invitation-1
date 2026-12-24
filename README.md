@@ -44,9 +44,10 @@ Owner still needs to supply:
 5. Test against the deployed script from the production URL, since CORS and redirects behave
    differently from local. Re-deploy a new version of the script after each code change.
 
-Wishes appear in the "Ucapan & Doa" list only after you tick the **Approved** checkbox (column D)
-on that row. `doGet` returns only approved Wishes rows (name, wishes, time; newest 50) and is cached
-for 60 s, so an approval can take up to a minute to show. RSVP data is never readable.
+New wishes are saved with **Approved = TRUE** and show up in the "Ucapan & Doa" list right away.
+To hide an inappropriate wish, set its **Approved** cell (column D) to `FALSE` (or untick the
+checkbox). `doGet` returns only rows with Approved = TRUE (name, wishes, time; newest 50) and is
+cached for 60 s, so hiding a row can take up to a minute to take effect. RSVP data is never readable.
 After changing `Code.gs`, deploy a **new version** (Manage deployments → Edit → New version).
 
 Without the variable, forms report an error rather than a fake success.

@@ -21,7 +21,7 @@ export function Rsvp() {
   const [state, setState] = useState<FormState>({ kind: "idle" });
   const pending = useRef(false);
 
-  async function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
 

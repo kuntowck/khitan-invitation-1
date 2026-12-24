@@ -18,9 +18,10 @@ export function Wishes() {
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<{ name?: string; wishes?: string }>({});
   const [state, setState] = useState<FormState>({ kind: "idle" });
+  const [refreshToken, setRefreshToken] = useState(0);
   const pending = useRef(false);
 
-  async function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
 
@@ -38,7 +39,7 @@ export function Wishes() {
     setErrors({});
 
     if (honeypot) {
-      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan Anda akan tampil setelah disetujui keluarga." });
+      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan Anda sudah kami terima." });
       return;
     }
 
@@ -47,9 +48,10 @@ export function Wishes() {
     const result = await submit(parsed.data);
     pending.current = false;
     if (result.ok) {
-      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan Anda akan tampil setelah disetujui keluarga." });
+      setState({ kind: "success", message: "Terima kasih atas doanya. Ucapan Anda sudah kami terima." });
       setName("");
       setWishes("");
+      setRefreshToken((t) => t + 1);
     } else {
       setState({ kind: "error", message: result.message });
     }
@@ -68,7 +70,7 @@ export function Wishes() {
         </h2>
       </div>
       <p className="mt-5 text-[11px] leading-[1.9] text-taupe">
-        Tuliskan doa dan harapan untuk Labib dan keluarga. Ucapan Anda akan tampil di bawah setelah kami setujui.
+        Tuliskan doa dan harapan untuk Kamil dan keluarga. Ucapan Anda akan langsung tampil di bawah.
       </p>
       </Reveal>
       <Reveal from="scale"><form onSubmit={onSubmit} noValidate className="mt-7 space-y-5">
@@ -116,7 +118,7 @@ export function Wishes() {
         </button>
         <FormStatus state={state} />
       </form></Reveal>
-      <WishList />
+      <WishList refreshToken={refreshToken} />
     </section>
   );
 }

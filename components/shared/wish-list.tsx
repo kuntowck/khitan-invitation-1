@@ -19,7 +19,7 @@ function formatDate(iso: string) {
 const STALE_AFTER_MS = 60_000; // matches the 60 s server-side cache in Code.gs
 const RETRY_AFTER_MS = 10_000;
 
-export function WishList() {
+export function WishList({ refreshToken = 0 }: { refreshToken?: number }) {
   // items === null means "not loaded yet". Existing items stay on screen during refreshes.
   const [items, setItems] = useState<WishItem[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -75,6 +75,14 @@ export function WishList() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [load]);
+
+  // A new wish was just submitted: reload now (bypasses the staleness check).
+  useEffect(() => {
+    if (refreshToken === 0) return;
+    started.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() only sets state after the async fetch
+    void load();
+  }, [refreshToken, load]);
 
   const loading = items === null && !failed;
 
