@@ -13,7 +13,7 @@ export const invitation = {
     title: "Walimatul Khitan Labib Musthafa Kamil",
     dateLabel: "Sabtu, 2 Januari 2027",
     dateShort: "Sabtu · 02 Januari 2027",
-    
+
     startAt: "2027-01-02T08:00:00+07:00",
     timezone: "Asia/Jakarta",
     mainTimeLabel: "08.00 WIB – Selesai",
@@ -38,8 +38,7 @@ export const invitation = {
       "Desa Suradita, Kec. Cisauk,",
       "Kab. Tangerang – Banten",
     ],
-    // No verified pin was supplied, so this is a Google Maps search for the address.
-    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
+    mapsUrl: "https://maps.app.goo.gl/fmCKGjWtgfSJYdZw5",
   },
 
   schedule: [
@@ -58,7 +57,8 @@ export const invitation = {
   },
 
   verse: {
-    arabic: "رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةٗ طَيِّبَةًۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ",
+    arabic:
+      "رَبِّ هَبۡ لِي مِن لَّدُنكَ ذُرِّيَّةٗ طَيِّبَةًۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ",
     translation:
       "Ya Tuhanku, berilah aku keturunan yang baik dari sisi-Mu, sesungguhnya Engkau Maha Mendengar doa.",
     source: "QS. Ali 'Imran: 38",
@@ -66,8 +66,16 @@ export const invitation = {
 
   gifts: {
     accounts: [
-      { bankName: "BCA", accountName: "Lisnawati", accountNumber: "8012054792" },
-      { bankName: "BCA", accountName: "Ahmad Khotib", accountNumber: "7263043610" },
+      {
+        bankName: "BCA",
+        accountName: "Lisnawati",
+        accountNumber: "8012054792",
+      },
+      {
+        bankName: "BCA",
+        accountName: "Ahmad Khotib",
+        accountNumber: "7263043610",
+      },
     ],
   },
 } as const;

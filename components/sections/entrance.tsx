@@ -59,14 +59,13 @@ export function Entrance() {
       />
       <div className="cover-overlay absolute inset-0" />
       <div className="cover-ornament" />
-      <div className="relative z-10 flex min-h-dvh flex-col items-center justify-between px-10 py-12 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))] text-center">
+      <div className="cover-text relative z-10 flex min-h-dvh flex-col items-center justify-between px-10 py-12 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))] text-center">
         <div className="pt-3">
           <div className="font-display text-[27px] tracking-wide">{brand.name}</div>
-          <div className="eyebrow mt-1 text-[9px]! text-white/70!">{brand.footerNote}</div>
         </div>
         <div className="w-full pb-4">
-          <div className="eyebrow mb-5 text-white/70!">Kami mengundang Anda ke</div>
-          <div className="font-script text-[35px] leading-none text-[#e7d8c6]">
+          <div className="eyebrow mb-5 text-white!">Kami mengundang Anda ke</div>
+          <div className="font-script text-[35px] leading-none text-[#f6ead8]">
             {event.type}
           </div>
           <h1 className="mt-2 font-display text-[clamp(40px,13vw,54px)] leading-[.92] tracking-wide">
@@ -75,12 +74,12 @@ export function Entrance() {
             {child.secondLine}
           </h1>
           <div className="mx-auto mt-7 h-px w-14 bg-white/45" />
-          <p className="eyebrow mt-5 text-white/75!">{event.dateShort}</p>
-          <p className="mt-5 text-[12px] leading-6 text-white/80">Kepada Yth.</p>
+          <p className="eyebrow mt-5 text-white!">{event.dateShort}</p>
+          <p className="mt-5 text-[12px] leading-6 text-white/95">Kepada Yth.</p>
           <p className="mt-1 wrap-break-word font-display text-[26px] tracking-wide">
             {guest}
           </p>
-          <p className="mt-1 text-[10px] text-white/65">Di tempat</p>
+          <p className="mt-1 text-[10px] text-white/90">Di tempat</p>
           <button
             type="button"
             onClick={() => {

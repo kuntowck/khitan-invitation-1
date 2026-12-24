@@ -10,7 +10,7 @@ export function Timeline() {
       <Reveal className="text-center">
         <p className="mt-4 font-script text-[32px] text-script">Simpan Tanggalnya</p>
         <h2 className="mt-1 font-display text-[40px] leading-none">Hari yang kami nantikan</h2>
-        <p className="eyebrow mt-4">{event.dateShort}</p>
+        <p className="mt-4 text-[14px] text-taupe font-bold">{event.dateLabel}</p>
         <p className="mt-2 text-[12px] text-taupe">{event.mainTimeLabel}</p>
       </Reveal>
       <Reveal className="mt-9 border-y border-espresso/15 py-5">

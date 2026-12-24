@@ -27,10 +27,10 @@ export function Gifts() {
                   {account.bankName}
                 </span>
               </div>
-              <div className="mt-5 font-display text-[clamp(26px,8vw,31px)] tracking-wide">
+              <div className="mt-5 font-mono text-[clamp(26px,8vw,31px)] tracking-wide">
                 {formatAccountNumber(account.accountNumber)}
               </div>
-              <div className="mt-1 text-[11px] text-taupe">
+              <div className="mt-1 text-[11px] text-taupe font-mono">
                 a.n. {account.accountName}
               </div>
               <div className="hairline my-5" />
